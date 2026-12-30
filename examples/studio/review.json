@@ -1,0 +1,133 @@
+{
+  "evidence": [
+    {
+      "id": "E1",
+      "version": "v1",
+      "kind": "图像",
+      "at": "图 1 · 确认窗",
+      "fact": "窗口只有正文与保存按钮"
+    },
+    {
+      "id": "E2",
+      "version": "v1",
+      "kind": "运行",
+      "at": "用例 2 · 离线夹具",
+      "fact": "列表展开可选旧项，两个同名项目修改后各自保存"
+    }
+  ],
+  "objects": [
+    {
+      "id": "O1",
+      "name": "稿件",
+      "owner": "项目 · 稿件 ID",
+      "create": "工作室新建",
+      "find": "历史展开全部",
+      "manage": "项目资料库",
+      "resume": "历史选中继续",
+      "result": "项目内查版本",
+      "links": "最近项与历史使用同一 ID",
+      "evidence": [
+        "E2"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "title": "同名稿难核对目标",
+      "raw": [
+        "F1",
+        "F2"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "state": "已证实",
+      "action": "建议先做",
+      "reason": "两次写入均正确，仅提交前缺线索",
+      "trigger": "不同项目同文",
+      "effect": "看不到所属项目",
+      "test": "提交前显示项目与稿件编号",
+      "high": false
+    },
+    {
+      "id": "I2",
+      "title": "保存去向的视觉层级",
+      "raw": [
+        "F3"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E1"
+      ],
+      "state": "待核",
+      "action": "排期",
+      "reason": "目前仅有静态图",
+      "trigger": "打开确认窗",
+      "effect": "难快速扫读",
+      "test": "比较长标题与小窗口",
+      "high": false
+    },
+    {
+      "id": "I3",
+      "title": "并发覆盖风险",
+      "raw": [
+        "F4"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E2"
+      ],
+      "state": "待核",
+      "action": "待复验",
+      "reason": "单机不能证明并发结果",
+      "trigger": "两设备离线修改",
+      "effect": "可能需重做",
+      "test": "断线重连核对两个版本",
+      "high": true
+    },
+    {
+      "id": "I4",
+      "title": "只能继续最近项",
+      "raw": [
+        "F5"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E2"
+      ],
+      "state": "已排除",
+      "action": "接受现状",
+      "reason": "展开全部可选旧项",
+      "trigger": "历史列表",
+      "effect": "担心旧项不可达",
+      "test": "展开后选择第四项",
+      "high": false
+    },
+    {
+      "id": "I5",
+      "title": "版本预览",
+      "raw": [
+        "F6"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E2"
+      ],
+      "state": "设计提议",
+      "action": "暂缓",
+      "reason": "优先明确提交目标",
+      "trigger": "浏览历史",
+      "effect": "减少打开次数的假设",
+      "test": "预览不改变当前稿",
+      "high": false
+    }
+  ],
+  "checks": [],
+  "top": [
+    "I1",
+    "I3"
+  ]
+}

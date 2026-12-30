@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UXSpine · 产品审阅</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f3;color:#1e3234;max-width:850px;margin:0 auto;padding:4vw 5vw 80px;overflow-wrap:anywhere;font:16px/1.65 system-ui}
+p{margin:.45em 0}body>p:first-child,h2,a,summary{color:#146455}h1{font-size:clamp(25px,4vw,38px);line-height:1.25}
+h2{margin:1.7em 0 .6em;font-size:21px}h3{margin:1.2em 0 .6em;font-size:18px;scroll-margin-top:1em}section h2,article>h3:first-child{margin-top:0}
+section,article{margin:16px 0;background:white;padding:clamp(14px,3vw,26px);border-radius:15px;border:1px solid #dce1d7}
+section{background:#e2efe5}article[data-state=待核]{border-left:4px solid #c78a48}
+a{padding:3px 5px}summary{cursor:pointer}details{padding-top:12px;border-top:1px solid #eee}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+input,select{min-width:0;max-width:100%;border:1px solid #adbab6;border-radius:8px;font:inherit;padding:7px;background:white;color:inherit}
+input{flex:1 1 220px}:target{background:#ffe798}
+</style><body><p>UXSpine   /   trial-2   ·   2026-12-30</p>
+<h1>折页工作室 · 交付审阅</h1>
+<p>桌面演示 / v2　单次分项自审 · 独立回稿 0</p>
+<p>任务　从历史选中一项，修改后继续原项目　完成条件　目标与项目编号一致，副本可区分</p>
+<p>范围限制　虚构样例，仅演示记录格式。未测多设备。</p>
+<p>已证实 1　·　待核 1　·　已排除 1　·　设计提议 0　·　原稿 3 / 3</p>
+<section>
+<h2>建议下一步</h2>
+<p>新建项需补多端更新测试，旧意见未覆盖部分保留待复验。</p>
+<p>待核　<a href="#k-I3">I3</a></p>
+<p>并发覆盖风险 · 仍缺并发场景证据，单端结果不可替代。</p>
+<p>已证实　<a href="#k-I6">I6</a></p>
+<p>同步状态截断 · 图4同步标记被裁切，未测真实同步。</p>
+<p>高影响待核 1</p>
+<p>优先补测　<a href="#k-I3">I3</a></p>
+</section>
+<h2>产品分工</h2>
+<h3 id="k-O1">O1 · 稿件</h3>
+<p>管理归属　项目 · 稿件 ID</p>
+<p>创建　工作室新建</p>
+<p>任意找回　历史展开全部</p>
+<p>完整管理　项目资料库</p>
+<p>继续　历史选中继续</p>
+<p>结果　项目内查版本</p>
+<p>其他入口　最近项与历史使用同一 ID</p>
+<p>证据　<a href="#k-E3">E3</a></p>
+<h2>问题与复验</h2>
+<div class="tools"><input type="search" aria-label="搜索问题" placeholder="搜索问题、证据或原稿"><select aria-label="筛选状态"><option value="">全部状态</option><option>已证实</option><option>待核</option><option>已排除</option><option>设计提议</option></select><span role="status"></span></div>
+<article data-state="已排除">
+<h3 id="k-I1">I1 · 同名稿难核对目标</h3>
+<p>已排除 · 复验通过</p>
+<p>触发　不同项目同文</p>
+<p>影响　看不到所属项目</p>
+<p>验收　提交前显示项目与稿件编号</p>
+<p>理由与反证　已补项目名和稿号，两次对照均能区分。</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-R1">R1</a></p>
+<p>证据　<a href="#k-E3">E3</a></p>
+<h3 id="k-V1">V1 · 复验 · 通过</h3>
+<p>版本　v2</p>
+<p>前提与环境　本地虚构演练</p>
+<p>步骤　同名稿交替提交</p>
+<p>预期　提交前显示项目与稿件编号</p>
+<p>实得　显示不同稿号，写回正确</p>
+<p>对照与限制　同名正文，不同项目</p>
+<p>复验证据　<a href="#k-E3">E3</a></p>
+<details><summary>展开来源与反证</summary>
+<p>R1　同名稿提交前可确认项目和编号</p>
+<p>E3　同名正文的两窗均显示项目和稿号，保存前能辨别，写入 ID 符合目标。</p>
+</details></article>
+<article data-state="待核">
+<h3 id="k-I3">I3 · 并发覆盖风险</h3>
+<p>待核 · 待复验 · 高影响</p>
+<p>触发　两设备离线修改</p>
+<p>影响　可能需重做</p>
+<p>验收　断线重连核对两个版本</p>
+<p>理由与反证　仍缺并发场景证据，单端结果不可替代。</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-R2">R2</a></p>
+<p>证据　<a href="#k-E3">E3</a></p>
+<details><summary>展开来源与反证</summary>
+<p>R2　没有第二台设备</p>
+<p>E3　同名正文的两窗均显示项目和稿号，保存前能辨别，写入 ID 符合目标。</p>
+</details></article>
+<article data-state="已证实">
+<h3 id="k-I6">I6 · 同步状态截断</h3>
+<p>已证实 · 排期</p>
+<p>触发　窄窗口查看</p>
+<p>影响　无法判断是否完成</p>
+<p>验收　缩小窗口核对状态提示</p>
+<p>理由与反证　图4同步标记被裁切，未测真实同步。</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-R3">R3</a></p>
+<p>证据　<a href="#k-E4">E4</a></p>
+<details><summary>展开来源与反证</summary>
+<p>R3　同步状态被遮挡</p>
+<p>E4　窄窗口同步标记被截断。</p>
+</details></article>
+<h2>原稿去向</h2>
+<h3 id="k-R1">R1 · 复验 · 虚构演练 1</h3>
+<p>同名稿提交前可确认项目和编号</p>
+<p>去向　<a href="#k-I1">I1</a></p>
+<h3 id="k-R2">R2 · 复验 · 虚构演练 2</h3>
+<p>没有第二台设备</p>
+<p>去向　<a href="#k-I3">I3</a></p>
+<h3 id="k-R3">R3 · 复验 · 虚构演练 3</h3>
+<p>同步状态被遮挡</p>
+<p>去向　<a href="#k-I6">I6</a></p>
+<h2>证据索引</h2>
+<h3 id="k-E3">E3 · 运行 · v2 · 用例 3 · 虚构演练</h3>
+<p>同名正文的两窗均显示项目和稿号，保存前能辨别，写入 ID 符合目标。</p>
+<h3 id="k-E4">E4 · 图像 · v2 · 图 4 · 虚构演练</h3>
+<p>窄窗口同步标记被截断。</p><script>
+const q=document.querySelector('input'),s=document.querySelector('select'),rows=[...document.querySelectorAll('article')];
+function filter(){
+ let n=0;
+ for(const r of rows){
+ r.hidden=!!((s.value&&r.dataset.state!==s.value)||!r.textContent.toLowerCase().includes(q.value.toLowerCase().trim()));
+ if(!r.hidden)n++}
+ document.querySelector('[role=status]').textContent=n+' / '+rows.length+' 项'
+}
+q.oninput=s.onchange=filter;filter()
+document.addEventListener('click',e=>{if(e.target.closest('a')){q.value=s.value='';filter()}})
+</script></body></html>

@@ -1,0 +1,42 @@
+{
+  "batches": [
+    "trial-1",
+    "trial-2"
+  ],
+  "changes": [
+    {
+      "old": "I1",
+      "current": "I1",
+      "status": "复验通过"
+    },
+    {
+      "old": "I3",
+      "current": "I3",
+      "status": "待核"
+    },
+    {
+      "old": null,
+      "current": "I6",
+      "status": "新增"
+    },
+    {
+      "old": "I2",
+      "current": null,
+      "status": "未复验"
+    },
+    {
+      "old": "I4",
+      "current": null,
+      "status": "未复验"
+    },
+    {
+      "old": "I5",
+      "current": null,
+      "status": "未复验"
+    }
+  ],
+  "expired": [
+    "E1",
+    "E2"
+  ]
+}

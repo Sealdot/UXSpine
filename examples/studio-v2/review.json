@@ -1,0 +1,110 @@
+{
+  "evidence": [
+    {
+      "id": "E3",
+      "kind": "运行",
+      "version": "v2",
+      "at": "用例 3 · 虚构演练",
+      "fact": "同名正文的两窗均显示项目和稿号，保存前能辨别，写入 ID 符合目标。"
+    },
+    {
+      "id": "E4",
+      "kind": "图像",
+      "version": "v2",
+      "at": "图 4 · 虚构演练",
+      "fact": "窄窗口同步标记被截断。"
+    }
+  ],
+  "objects": [
+    {
+      "id": "O1",
+      "name": "稿件",
+      "owner": "项目 · 稿件 ID",
+      "create": "工作室新建",
+      "find": "历史展开全部",
+      "manage": "项目资料库",
+      "resume": "历史选中继续",
+      "result": "项目内查版本",
+      "links": "最近项与历史使用同一 ID",
+      "evidence": [
+        "E3"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "title": "同名稿难核对目标",
+      "raw": [
+        "R1"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E3"
+      ],
+      "state": "已排除",
+      "action": "复验通过",
+      "reason": "已补项目名和稿号，两次对照均能区分。",
+      "trigger": "不同项目同文",
+      "effect": "看不到所属项目",
+      "test": "提交前显示项目与稿件编号",
+      "high": false
+    },
+    {
+      "id": "I3",
+      "title": "并发覆盖风险",
+      "raw": [
+        "R2"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E3"
+      ],
+      "state": "待核",
+      "action": "待复验",
+      "reason": "仍缺并发场景证据，单端结果不可替代。",
+      "trigger": "两设备离线修改",
+      "effect": "可能需重做",
+      "test": "断线重连核对两个版本",
+      "high": true
+    },
+    {
+      "id": "I6",
+      "title": "同步状态截断",
+      "raw": [
+        "R3"
+      ],
+      "object": "O1",
+      "evidence": [
+        "E4"
+      ],
+      "state": "已证实",
+      "action": "排期",
+      "reason": "图4同步标记被裁切，未测真实同步。",
+      "trigger": "窄窗口查看",
+      "effect": "无法判断是否完成",
+      "test": "缩小窗口核对状态提示",
+      "high": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "V1",
+      "issue": "I1",
+      "version": "v2",
+      "env": "本地虚构演练",
+      "steps": "同名稿交替提交",
+      "expected": "提交前显示项目与稿件编号",
+      "actual": "显示不同稿号，写回正确",
+      "control": "同名正文，不同项目",
+      "result": "通过",
+      "evidence": [
+        "E3"
+      ]
+    }
+  ],
+  "top": [
+    "I3",
+    "I6"
+  ]
+}

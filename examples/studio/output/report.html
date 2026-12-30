@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UXSpine · 产品审阅</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f3;color:#1e3234;max-width:850px;margin:0 auto;padding:4vw 5vw 80px;overflow-wrap:anywhere;font:16px/1.65 system-ui}
+p{margin:.45em 0}body>p:first-child,h2,a,summary{color:#146455}h1{font-size:clamp(25px,4vw,38px);line-height:1.25}
+h2{margin:1.7em 0 .6em;font-size:21px}h3{margin:1.2em 0 .6em;font-size:18px;scroll-margin-top:1em}section h2,article>h3:first-child{margin-top:0}
+section,article{margin:16px 0;background:white;padding:clamp(14px,3vw,26px);border-radius:15px;border:1px solid #dce1d7}
+section{background:#e2efe5}article[data-state=待核]{border-left:4px solid #c78a48}
+a{padding:3px 5px}summary{cursor:pointer}details{padding-top:12px;border-top:1px solid #eee}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+input,select{min-width:0;max-width:100%;border:1px solid #adbab6;border-radius:8px;font:inherit;padding:7px;background:white;color:inherit}
+input{flex:1 1 220px}:target{background:#ffe798}
+</style><body><p>UXSpine   /   trial-1   ·   2026-12-30</p>
+<h1>折页工作室 · 交付审阅</h1>
+<p>桌面演示 / v1　单次分项自审 · 独立回稿 0</p>
+<p>任务　从历史选中一项，修改后继续原项目　完成条件　目标与项目编号一致，副本可区分</p>
+<p>范围限制　虚构样例，仅演示记录格式。未测多设备。</p>
+<p>已证实 1　·　待核 2　·　已排除 1　·　设计提议 1　·　原稿 6 / 6</p>
+<section>
+<h2>建议下一步</h2>
+<p>先补跨设备复验，再决定是否开放同步。</p>
+<p>已证实　<a href="#k-I1">I1</a></p>
+<p>同名稿难核对目标 · 两次写入均正确，仅提交前缺线索</p>
+<p>待核　<a href="#k-I3">I3</a></p>
+<p>并发覆盖风险 · 单机不能证明并发结果</p>
+<p>高影响待核 1</p>
+<p>优先补测　<a href="#k-I3">I3</a></p>
+</section>
+<h2>产品分工</h2>
+<h3 id="k-O1">O1 · 稿件</h3>
+<p>管理归属　项目 · 稿件 ID</p>
+<p>创建　工作室新建</p>
+<p>任意找回　历史展开全部</p>
+<p>完整管理　项目资料库</p>
+<p>继续　历史选中继续</p>
+<p>结果　项目内查版本</p>
+<p>其他入口　最近项与历史使用同一 ID</p>
+<p>证据　<a href="#k-E2">E2</a></p>
+<h2>问题与复验</h2>
+<div class="tools"><input type="search" aria-label="搜索问题" placeholder="搜索问题、证据或原稿"><select aria-label="筛选状态"><option value="">全部状态</option><option>已证实</option><option>待核</option><option>已排除</option><option>设计提议</option></select><span role="status"></span></div>
+<article data-state="已证实">
+<h3 id="k-I1">I1 · 同名稿难核对目标</h3>
+<p>已证实 · 建议先做</p>
+<p>触发　不同项目同文</p>
+<p>影响　看不到所属项目</p>
+<p>验收　提交前显示项目与稿件编号</p>
+<p>理由与反证　两次写入均正确，仅提交前缺线索</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-F1">F1</a> <a href="#k-F2">F2</a></p>
+<p>证据　<a href="#k-E1">E1</a> <a href="#k-E2">E2</a></p>
+<details><summary>展开来源与反证</summary>
+<p>F1　同名稿的提交窗没有项目名</p>
+<p>F2　同名正文下缺少区分目标的线索</p>
+<p>E1　窗口只有正文与保存按钮</p>
+<p>E2　列表展开可选旧项，两个同名项目修改后各自保存</p>
+</details></article>
+<article data-state="待核">
+<h3 id="k-I2">I2 · 保存去向的视觉层级</h3>
+<p>待核 · 排期</p>
+<p>触发　打开确认窗</p>
+<p>影响　难快速扫读</p>
+<p>验收　比较长标题与小窗口</p>
+<p>理由与反证　目前仅有静态图</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-F3">F3</a></p>
+<p>证据　<a href="#k-E1">E1</a></p>
+<details><summary>展开来源与反证</summary>
+<p>F3　提交窗缺少保存去向层级</p>
+<p>E1　窗口只有正文与保存按钮</p>
+</details></article>
+<article data-state="待核">
+<h3 id="k-I3">I3 · 并发覆盖风险</h3>
+<p>待核 · 待复验 · 高影响</p>
+<p>触发　两设备离线修改</p>
+<p>影响　可能需重做</p>
+<p>验收　断线重连核对两个版本</p>
+<p>理由与反证　单机不能证明并发结果</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-F4">F4</a></p>
+<p>证据　<a href="#k-E2">E2</a></p>
+<details><summary>展开来源与反证</summary>
+<p>F4　多设备同时修改可能覆盖</p>
+<p>E2　列表展开可选旧项，两个同名项目修改后各自保存</p>
+</details></article>
+<article data-state="已排除">
+<h3 id="k-I4">I4 · 只能继续最近项</h3>
+<p>已排除 · 接受现状</p>
+<p>触发　历史列表</p>
+<p>影响　担心旧项不可达</p>
+<p>验收　展开后选择第四项</p>
+<p>理由与反证　展开全部可选旧项</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-F5">F5</a></p>
+<p>证据　<a href="#k-E2">E2</a></p>
+<details><summary>展开来源与反证</summary>
+<p>F5　只能继续最近项</p>
+<p>E2　列表展开可选旧项，两个同名项目修改后各自保存</p>
+</details></article>
+<article data-state="设计提议">
+<h3 id="k-I5">I5 · 版本预览</h3>
+<p>设计提议 · 暂缓</p>
+<p>触发　浏览历史</p>
+<p>影响　减少打开次数的假设</p>
+<p>验收　预览不改变当前稿</p>
+<p>理由与反证　优先明确提交目标</p>
+<p>对象　<a href="#k-O1">O1</a></p>
+<p>原稿　<a href="#k-F6">F6</a></p>
+<p>证据　<a href="#k-E2">E2</a></p>
+<details><summary>展开来源与反证</summary>
+<p>F6　在资料库增加只读版本预览</p>
+<p>E2　列表展开可选旧项，两个同名项目修改后各自保存</p>
+</details></article>
+<h2>原稿去向</h2>
+<h3 id="k-F1">F1 · 任务 · 示例第1行</h3>
+<p>同名稿的提交窗没有项目名</p>
+<p>去向　<a href="#k-I1">I1</a></p>
+<h3 id="k-F2">F2 · 归属 · 示例第2行</h3>
+<p>同名正文下缺少区分目标的线索</p>
+<p>去向　<a href="#k-I1">I1</a></p>
+<h3 id="k-F3">F3 · 视觉 · 示例第3行</h3>
+<p>提交窗缺少保存去向层级</p>
+<p>去向　<a href="#k-I2">I2</a></p>
+<h3 id="k-F4">F4 · 逻辑 · 示例第4行</h3>
+<p>多设备同时修改可能覆盖</p>
+<p>去向　<a href="#k-I3">I3</a></p>
+<h3 id="k-F5">F5 · 归属 · 示例第5行</h3>
+<p>只能继续最近项</p>
+<p>去向　<a href="#k-I4">I4</a></p>
+<h3 id="k-F6">F6 · 设计 · 示例第6行</h3>
+<p>在资料库增加只读版本预览</p>
+<p>去向　<a href="#k-I5">I5</a></p>
+<h2>证据索引</h2>
+<h3 id="k-E1">E1 · 图像 · v1 · 图 1 · 确认窗</h3>
+<p>窗口只有正文与保存按钮</p>
+<h3 id="k-E2">E2 · 运行 · v1 · 用例 2 · 离线夹具</h3>
+<p>列表展开可选旧项，两个同名项目修改后各自保存</p><script>
+const q=document.querySelector('input'),s=document.querySelector('select'),rows=[...document.querySelectorAll('article')];
+function filter(){
+ let n=0;
+ for(const r of rows){
+ r.hidden=!!((s.value&&r.dataset.state!==s.value)||!r.textContent.toLowerCase().includes(q.value.toLowerCase().trim()));
+ if(!r.hidden)n++}
+ document.querySelector('[role=status]').textContent=n+' / '+rows.length+' 项'
+}
+q.oninput=s.onchange=filter;filter()
+document.addEventListener('click',e=>{if(e.target.closest('a')){q.value=s.value='';filter()}})
+</script></body></html>
