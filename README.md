@@ -1,8 +1,8 @@
 # UXSpine
 
-**Review product architecture before implementation. Verify user journeys before delivery.**
+**Review product architecture, user journeys and visual consistency in Codex.**
 
-UXSpine 是一个面向 Codex 的产品体验审阅 Skill，附带可离线运行的报告和版本比较工具。适合需要检查跨页面分工、信息归属、状态恢复和历史记录的产品迭代。
+UXSpine 是一个面向 Codex 的产品体验审阅 Skill，附带可离线运行的报告和版本比较工具。适合需要检查跨页面分工、信息归属、状态恢复、UI 规范和视觉一致性的产品迭代。
 
 例如，给首页加“继续编辑”时，先判断任意旧稿应该去哪里找，再验证同名稿、改名和跨日操作后，打开与保存的是否仍是同一份稿件。
 
@@ -10,7 +10,7 @@ UXSpine 是一个面向 Codex 的产品体验审阅 Skill，附带可离线运�
 
 ## 安装
 
-在 Codex 中使用 Skill Installer，或下载 [GitHub Release](https://github.com/Sealdot/UXSpine/releases) 的压缩包，将其中的 `ux-spine` 文件夹放进 `~/.agents/skills/`。已有同名 Skill 时先核对版本，避免重复安装。
+在 Codex 中使用 Skill Installer，或下载 [v0.3.0](https://github.com/Sealdot/UXSpine/releases/tag/v0.3.0) 的压缩包，将其中的 `ux-spine` 文件夹放进 `~/.agents/skills/`。已有同名 Skill 时先核对版本，避免重复安装。
 
 ```text
 $skill-installer install https://github.com/Sealdot/UXSpine/tree/main/skills/ux-spine
@@ -18,7 +18,13 @@ $skill-installer install https://github.com/Sealdot/UXSpine/tree/main/skills/ux-
 
 也可以直接让助手读取本仓库的 [SKILL.md](skills/ux-spine/SKILL.md)。需要自动触发时，按[工作流指南](docs/workflow.md)配置项目或用户级规则。
 
-## 两个使用入口
+## v0.3.0 的 UI 审阅
+
+配置[自动审阅规则](docs/workflow.md)后，涉及 UI 的产品迭代会自动进入视觉审阅，包括只改一个图标、几行文案或一处间距的任务。开发前明确适用规范和可接受的差异，交付前按改动范围核对实现与渲染。安装包不会自行修改全局规则。
+
+例如，导航从双行收为单行时，检查图标与文字是否仍然对齐，选中标记是否清楚，原来的状态提示是否仍能找到。控件框、点击区和可见笔画分别判断。只有源码时会注明画面未核验。
+
+## 两个阶段与专项审阅
 
 **开发前**，确认对象归属、入口职责和能暴露问题的验收路径。
 
@@ -28,11 +34,17 @@ $skill-installer install https://github.com/Sealdot/UXSpine/tree/main/skills/ux-
 
 > $ux-spine 交付审阅。只读检查这次改动，跟踪从历史打开、修改到保存后再次进入的路径。请区分源码判断和实测结果。
 
+**UI 专项** 可在两个阶段使用，也能直接点名。先确认适用规则，再对照公共组件、页面覆盖和实际画面。没有可比画面时，明确列出渲染待核项。
+
+> $ux-spine 检查设置页与详情页的 UI 规范和视觉一致性。对照设计文档、源码与这几张截图，列出已证实的偏差、允许的差异、缺少的规则和应补测的状态。
+
+[视觉审阅指南](skills/ux-spine/references/visual.md) 包含手测方法和可选的本地笔画测量工具。只在材料能够支持时报告具体数值。本机已有 Pillow 时可用 `scripts/ink.py` 测量截图中的可见边界。没有 Pillow 时仍可手测，报告命令不受影响。
+
 默认交付简短判断。需要可追溯的文件时，明确要求生成批次和离线报告，指定一个新的私有目录。模型负责审阅和判断，Python 工具校验结构与引用，生成 Markdown、单文件 HTML 和版本差异。它不会自行启动产品或访问模型服务。
 
 ## 用虚构项目试跑
 
-Python 3.9+，运行时仅用标准库。以下命令在仓库根目录执行。报告输出目录必须是新目录。
+在仓库根目录用 Python 3.9+ 执行以下命令，仅需标准库。报告输出目录必须是新目录。
 
 ```sh
 python3 skills/ux-spine/scripts/ux.py check examples/studio

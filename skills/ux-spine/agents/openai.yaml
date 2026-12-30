@@ -1,6 +1,6 @@
 interface:
   display_name: "UXSpine"
-  short_description: "审阅产品架构与关键任务，核对跨入口、跨版本问题与反证"
+  short_description: "审阅产品架构、关键任务与 UI 规范，核对跨页视觉一致性与版本变化"
   default_prompt: "用 $ux-spine 审阅当前产品的关键路径，先只读，给出证据和可执行的复验方案。"
 policy:
   allow_implicit_invocation: true
