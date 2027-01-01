@@ -37,3 +37,11 @@
 - 这是 Codex 会话内的审阅约定。其他编辑器直接提交、推送和发布不会自动运行该 Skill。若停用自动审阅，移除新增规则即可保留手动调用。
 
 参考 [Codex Skills](https://developers.openai.com/codex/skills/) 和 [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/)。
+
+## v0.4 本地试用
+
+需要回收审阅成效时，将下列规则加入已启用审阅的范围。仅在真实迭代中由 Codex 调用，无后台探测、跨项目取证或新增产品埋点。安装 Skill 本身不会开启记录。
+
+> 在项目根目录按 UXSpine 的 references/outcomes.md 自动记录本次实际审阅和后续决定，零发现同样记录。后续收到修复、复验、误报、漏检或已有用户效果证据时，用原编号更新。只记录有凭据的脱敏状态。演练、明确只读或禁记时跳过。
+
+参见[效果记录与周计划](../skills/ux-spine/references/outcomes.md)。可手动运行周计划命令。定时运行需另行配置。

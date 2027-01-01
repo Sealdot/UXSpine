@@ -8,7 +8,15 @@ UXSpine 是一个面向 Codex 的产品体验审阅 Skill，附带可离线运�
 
 [安装](#安装) · [日常迭代](docs/workflow.md) · [手工工作表](templates/review.md) · [批次格式](skills/ux-spine/references/format.md) · [MIT](LICENSE)
 
+## v0.4.0 候选版
+
+本分支供试用，正式版仍为 [v0.3.0](https://github.com/Sealdot/UXSpine/releases/tag/v0.3.0)。候选版沿用 v0.3 的视觉审阅规则，补充了建议的验收步骤和正常对照。可选的[效果记录与周计划](skills/ux-spine/references/outcomes.md)支持按项目查询、去重和复验。缺少可比数据时，用户效果保留为未知。
+
+试用时，从本分支运行 `python3 -B tests/release.py`，解压 `.local/UXSpine-v0.4.0-candidate.zip`。确认没有同名安装后，将解压出的 `ux-spine` 文件夹放入 `~/.agents/skills/`。安装不会自动启用记录或定时任务。启用前请阅读[工作流指南](docs/workflow.md)。
+
 ## 安装
+
+以下下载链接和安装命令对应正式版。
 
 在 Codex 中使用 Skill Installer，或下载 [v0.3.0](https://github.com/Sealdot/UXSpine/releases/tag/v0.3.0) 的压缩包，将其中的 `ux-spine` 文件夹放进 `~/.agents/skills/`。已有同名 Skill 时先核对版本，避免重复安装。
 

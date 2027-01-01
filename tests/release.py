@@ -6,9 +6,9 @@ import subprocess,sys,zipfile
 
 root=Path(__file__).resolve().parents[1]
 skill=root/'skills/ux-spine'
-out=root/'.local/UXSpine-v0.3.0.zip'
+out=root/'.local/UXSpine-v0.4.0-candidate.zip'
 allowed=['SKILL.md','agents/openai.yaml','scripts/ux.py','references/format.md',
-         'references/visual.md','scripts/ink.py']
+         'references/visual.md','scripts/ink.py','references/outcomes.md','scripts/outcomes.py']
 
 def package():
     out.parent.mkdir(exist_ok=True)
@@ -26,6 +26,8 @@ def package():
         assert 'references/visual.md' in (dist/'SKILL.md').read_text()
         assert 'scripts/ink.py' in (dist/'references/visual.md').read_text()
         subprocess.check_output([sys.executable,'-I','ux-spine/scripts/ink.py','--help'],cwd=tmp)
+        assert 'references/outcomes.md' in (dist/'SKILL.md').read_text()
+        subprocess.check_output([sys.executable,'-I','ux-spine/scripts/outcomes.py','--help'],cwd=tmp)
         def run(*args):
             b=subprocess.check_output([sys.executable,'-I','ux-spine/scripts/ux.py',*args],cwd=tmp)
             return json.loads(b.decode())
